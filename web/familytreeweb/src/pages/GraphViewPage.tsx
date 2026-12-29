@@ -418,7 +418,7 @@ export default function GraphViewPage() {
           onEdgesChange={onEdgesChange}
           onConnect={onConnect}
           nodeTypes={nodeTypes}
-          colorMode={theme}
+          forceColorMode={theme}
           fitView
           attributionPosition="bottom-left"
           connectionLineStyle={{ stroke: 'var(--green-9)', strokeWidth: 2 }}

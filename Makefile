@@ -289,6 +289,7 @@ govulncheck: install-govulncheck ## Run govulncheck vulnerability scan (fails on
 # $1 - target path with name of binary
 # $2 - package url which can be installed
 # $3 - specific version of package
+# The Go version is part of the file name: a linter built with an older Go cannot read newer Go code
 ##@ Data
 .PHONY: clean-data clean-data-arangodb clean-data-postgres
 clean-data: clean-data-arangodb clean-data-postgres ## Clean all data under hack/data (arangodb & postgres)
@@ -318,14 +319,14 @@ clean-data-postgres: ## Remove contents of hack/data/postgres but preserve .gitk
 	fi
 
 define go-install-tool
-@[ -f "$(1)-$(3)" ] || { \
+@[ -f "$(1)-$(3)-$(GO_TOOLCHAIN)" ] || { \
 set -e; \
 package=$(2)@$(3) ;\
 printf "$(CYAN)Downloading $${package}...$(RESET)\n" ;\
 rm -f $(1) || true ;\
 GOTOOLCHAIN=$(GO_TOOLCHAIN) GOBIN=$(LOCALBIN) go install $${package} ;\
-mv $(1) $(1)-$(3) ;\
-printf "$(GREEN)✓ Installed $(BOLD)$(1)-$(3)$(RESET)\n" ;\
+mv $(1) $(1)-$(3)-$(GO_TOOLCHAIN) ;\
+printf "$(GREEN)✓ Installed $(BOLD)$(1)-$(3)-$(GO_TOOLCHAIN)$(RESET)\n" ;\
 } ;\
-ln -sf $(1)-$(3) $(1)
+ln -sf $(1)-$(3)-$(GO_TOOLCHAIN) $(1)
 endef
